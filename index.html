@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Name | Portfolio</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --bg-soft: #ffffff;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --accent: #111827;
+      --accent-2: #9ca3af;
+      --border: #e5e7eb;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(135deg, var(--bg), #f3f4f6 70%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(14px);
+      background: rgba(255, 255, 255, 0.9);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.2rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    main { max-width: 1160px; margin: 0 auto; padding: 0 1.5rem 4rem; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2rem;
+      align-items: center;
+      padding: 4rem 0 3rem;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 0.35rem 0.7rem;
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      background: rgba(34, 211, 238, 0.12);
+      color: var(--accent-2);
+      border-radius: 999px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      margin-bottom: 0.9rem;
+    }
+
+    h1 {
+      font-size: clamp(2.3rem, 4.5vw, 4rem);
+      line-height: 1.1;
+      margin: 0 0 1rem;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 650px;
+    }
+
+    .highlight {
+      color: var(--accent-2);
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+
+    .btn {
+      padding: 0.8rem 1.2rem;
+      border-radius: 999px;
+      font-weight: 600;
+      display: inline-block;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+    }
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid var(--border);
+    }
+
+    .profile-card {
+      padding: 1.4rem;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background: var(--card);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .avatar {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .stat {
+      padding: 0.85rem;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+    }
+
+    .stat strong { display: block; font-size: 1.05rem; }
+
+    section { padding: 2rem 0; }
+    .section-title {
+      font-size: 1.6rem;
+      margin-bottom: 0.6rem;
+    }
+    .section-copy { color: var(--muted); margin-top: 0; }
+
+    .grid {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: 1.4rem;
+    }
+
+    .card {
+      padding: 1.2rem;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--card);
+    }
+
+    .card h3 { margin-top: 0; margin-bottom: 0.4rem; }
+    .card p { margin: 0; color: var(--muted); }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1.2rem;
+    }
+
+    .project {
+      padding: 1.2rem;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: linear-gradient(145deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+    }
+
+    .project h3 { margin-top: 0; }
+    .project .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.8rem;
+    }
+    .project .tags span {
+      padding: 0.25rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(17, 24, 39, 0.08);
+      color: #374151;
+      font-size: 0.8rem;
+    }
+
+    .contact-box {
+      margin-top: 1rem;
+      padding: 1.5rem;
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      background: linear-gradient(90deg, rgba(17, 24, 39, 0.06), rgba(156, 163, 175, 0.1));
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem 2rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero, .grid, .project-grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 2rem; }
+    }
+
+    @media (max-width: 640px) {
+      nav { flex-direction: column; gap: 0.7rem; }
+      .nav-links { gap: 0.8rem; flex-wrap: wrap; justify-content: center; }
+      main { padding: 0 1rem 3rem; }
+      .stats { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a class="brand" href="#home">Your Name</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Hello, I’m</span>
+        <h1>Your Name<br /><span class="highlight">Building thoughtful digital experiences.</span></h1>
+        <p>I’m a creative developer who loves turning ideas into fast, elegant, and user-friendly websites and products. I blend design, code, and problem-solving to craft experiences that feel personal and impactful.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">View Projects</a>
+          <a class="btn btn-secondary" href="#contact">Let’s Talk</a>
+        </div>
+      </div>
+
+      <div class="profile-card">
+        <div class="avatar">YN</div>
+        <h3>Available for freelance work</h3>
+        <p>Frontend development, web design, and modern UI systems.</p>
+        <div class="stats">
+          <div class="stat"><strong>5+</strong><span>Years Experience</span></div>
+          <div class="stat"><strong>20+</strong><span>Projects Delivered</span></div>
+          <div class="stat"><strong>100%</strong><span>Client Focus</span></div>
+          <div class="stat"><strong>24/7</strong><span>Curious Mindset</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2 class="section-title">About Me</h2>
+      <p class="section-copy">I enjoy building polished interfaces and solving practical problems with a simple, modern approach.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Design-First Thinking</h3>
+          <p>I care about clarity, storytelling, and making every interaction feel natural.</p>
+        </div>
+        <div class="card">
+          <h3>Fast and Responsive</h3>
+          <p>My work prioritizes performance, accessibility, and smooth experiences across devices.</p>
+        </div>
+        <div class="card">
+          <h3>Collaborative Approach</h3>
+          <p>I enjoy turning ideas into practical solutions with teams, founders, and clients.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2 class="section-title">Skills</h2>
+      <p class="section-copy">A mix of front-end, visual, and product-minded capabilities.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Frontend</h3>
+          <p>HTML, CSS, JavaScript, React, and responsive UI development.</p>
+        </div>
+        <div class="card">
+          <h3>Design</h3>
+          <p>Wireframing, prototyping, visual hierarchy, and brand consistency.</p>
+        </div>
+        <div class="card">
+          <h3>Tools</h3>
+          <p>VS Code, Git, Figma, and modern web development workflows.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2 class="section-title">Selected Projects</h2>
+      <p class="section-copy">A few examples of work shaped around clarity, usability, and impact.</p>
+      <div class="project-grid">
+        <article class="project">
+          <h3>Creative Studio Website</h3>
+          <p>A bold marketing site for a design agency with a strong visual identity and conversion-focused layout.</p>
+          <div class="tags">
+            <span>Web Design</span>
+            <span>Frontend</span>
+            <span>UI</span>
+          </div>
+        </article>
+        <article class="project">
+          <h3>Portfolio Dashboard</h3>
+          <p>A modern dashboard experience for tracking projects, clients, and performance data in one place.</p>
+          <div class="tags">
+            <span>React</span>
+            <span>Data UI</span>
+            <span>Accessibility</span>
+          </div>
+        </article>
+        <article class="project">
+          <h3>Brand Launch Page</h3>
+          <p>A sleek landing page built to introduce a new product with confident storytelling and clear calls to action.</p>
+          <div class="tags">
+            <span>Landing Page</span>
+            <span>Animation</span>
+            <span>Conversion</span>
+          </div>
+        </article>
+        <article class="project">
+          <h3>Personal Blog</h3>
+          <p>A calm, readable publishing experience for sharing ideas, updates, and thoughtful reflections.</p>
+          <div class="tags">
+            <span>Content</span>
+            <span>CMS</span>
+            <span>Performance</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 class="section-title">Let’s build something great</h2>
+      <p class="section-copy">If you need a polished website or a thoughtful digital presence, I’d love to hear about it.</p>
+      <div class="contact-box">
+        <p>Reach out at <a href="mailto:your@email.com" class="highlight">your@email.com</a></p>
+        <a class="btn btn-primary" href="mailto:your@email.com">Email Me</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Your Name. Crafted with care.
+  </footer>
+</body>
+</html>
